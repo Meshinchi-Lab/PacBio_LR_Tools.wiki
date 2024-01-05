@@ -99,7 +99,7 @@ After downloading this file, it needs to be sorted, indexed and compressed for r
 
 2. Select My Data -> Custom Tracks -> Add Custom Tracks
 
-![]()
+![](https://github.com/Meshinchi-Lab/PacBio_LR_Tools/blob/main/UCSC_Browser_Screenshot.png)
 
 3. Add each of your BED files, you can add a short description here to make it more interpretable to those viewing. It's important to make sure that here the settings are for the appropriate genome, e.g. Mammal, Human, GRCh38. 
 
@@ -107,7 +107,7 @@ After downloading this file, it needs to be sorted, indexed and compressed for r
 
 5. Under 'Save Sessions', name your current session and press submit to save it. 
  
-
+![](https://github.com/Meshinchi-Lab/PacBio_LR_Tools/blob/main/UCSC_Browser_Screenshot_2.png)
 
 Good luck! 
 
