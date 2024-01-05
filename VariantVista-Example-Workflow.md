@@ -18,6 +18,14 @@ Get an interactive session going on the cluster
 
 `grabnode` - I ask for one node, for one day, with 20GB memory and no GPU service for this job.
 
+Load the necessary modules
+
+`ml Python` - This currently gives Python version 3.7.4 but we really just need any version of Python with f-strings (3.6+)
+
+`ml tabix` tabix/0.2.6-GCCcore-8.3.0
+
+`ml Pysam` Pysam/0.21.0-GCC-12.2.0
+
 At this point, you will want to create a directory / navigate to a directory where you are going to store the VCF files, the output files and run the analysis.  
 
 ## File Collection and Preparation
@@ -26,7 +34,7 @@ At this point, you will want to create a directory / navigate to a directory whe
 
 Primary are the VCF files. The VCF files in this example have been downloaded from Cavatica and are a product of running PBSV (PacBio Structural Variant Caller) on the long read RNAseq from the bone marrow of 60 individual patients. This program has been written to accept either compressed (gzip) or uncompressed VCF text files in VCF File Format v4.2. Until we have time to update, this program is not guaranteed to work on anything other than PBSV generated VCF files of a similar format. I stored my files in the directory, _/fh/fast/meshinchi_s/workingDir/scripts/lwallac2/Python/PacBio_LR_Initial_Investigation/_.
 
-
+![](https://github.com/Meshinchi-Lab/PacBio_LR_Tools/blob/main/Cavatica_Screenshot.png)
 
 2. Generate a mapping file
 
@@ -55,6 +63,8 @@ BS_0T06RH50	PAUZPD
 
 3. Generate a text file with the filenames to be concatenated using bash commands. 
 
+The below command will create a text file with the filenames from the directory you point to containing your VCF files. 
+
 `find /fh/fast/meshinchi_s/workingDir/scripts/lwallac2/Python/PacBio_LR_Initial_Investigation/VCF_Concat -maxdepth 1 -name "*.vcf" > vcf_filenames.txt
 `
 
@@ -76,8 +86,34 @@ After downloading this file, it needs to be sorted, indexed and compressed for r
 
 `tabix -p gff sorted.gtf.gz`
 
+## Run VariantVista
+
+``
+
+## Upload your files to a custom track 
+
+[Docs](https://genome.ucsc.edu/goldenPath/help/customTrack.html#:~:text=Select%20the%20top%20blue%20bar,the%20Manage%20Custom%20Tracks%20page.)
+[Tutorial](https://www.youtube.com/watch?v=weSBd0alGwE)
+
+1. Navigate to the [UCSC Genome Browser](https://genome.ucsc.edu/) and login to your account
+
+2. Select My Data -> Custom Tracks -> Add Custom Tracks
+
+![]()
+
+3. Add each of your BED files, you can add a short description here to make it more interpretable to those viewing. It's important to make sure that here the settings are for the appropriate genome, e.g. Mammal, Human, GRCh38. 
+
+4. Navigate to My Data -> My Sessions 
+
+5. Under 'Save Sessions', name your current session and press submit to save it. 
+ 
 
 
+Good luck! 
 
+If there are any questions please let me know - 
 
+Logan Wallace
+Email: lwallac2@fredhutch.org
+Github: @Logan-Wallace
 
